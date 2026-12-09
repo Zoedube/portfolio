@@ -480,47 +480,24 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--olive); outline
 }
 
 
-/* AeroGuard portfolio visual study — crisp CSS illustration, not a product screenshot */
-.aero-concept { position:relative; overflow:hidden; min-height:390px; background:#f3f5f4; color:#172b3d; isolation:isolate; }
-.aero-nav { position:absolute; z-index:4; top:0; left:0; right:0; height:54px; padding:0 5%; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(30,55,75,.09); background:rgba(250,251,250,.82); }
-.aero-mark { font:700 13px/1 var(--sans); letter-spacing:.12em; color:#18344b; }
-.aero-mark span { font-weight:400; color:#5687a2; }
-.aero-nav-links { font:600 7px var(--sans); letter-spacing:.13em; color:#657786; }
-.aero-nav-cta { padding:9px 13px; border-radius:30px; background:#183e59; color:#fff; font:600 7px var(--sans); letter-spacing:.08em; }
-.aero-copy { position:absolute; z-index:3; left:8%; top:27%; width:45%; }
-.aero-eyebrow { color:#5687a2; font:700 8px var(--sans); letter-spacing:.2em; }
-.aero-copy h2 { margin:13px 0 10px; font:500 clamp(32px,5vw,58px)/.94 var(--serif); letter-spacing:-.045em; color:#19344a; }
-.aero-copy h2 em { color:#5687a2; font-weight:400; }
-.aero-copy p { max-width:260px; color:#62717b; font:400 10px/1.6 var(--sans); }
-.aero-button { display:inline-block; margin-top:12px; padding:11px 15px; border-radius:30px; background:#1d4965; color:white; font:600 7px var(--sans); letter-spacing:.1em; }
-.aero-sky { position:absolute; inset:54px 0 0 48%; overflow:hidden; background:linear-gradient(145deg,#e3edf0 0%,#d2e1e5 48%,#b9cbd0 100%); }
-.aero-sun { position:absolute; width:150px; height:150px; right:12%; top:13%; border-radius:50%; background:rgba(250,251,246,.48); }
-.aero-orbit { position:absolute; border:1px solid rgba(69,106,124,.2); border-radius:50%; }
-.aero-orbit-one { width:75%; aspect-ratio:1; right:-9%; top:5%; }
-.aero-orbit-two { width:105%; aspect-ratio:1; right:-23%; top:-12%; }
-.aero-drone { position:absolute; z-index:2; width:150px; height:82px; top:34%; left:34%; transform:rotate(-9deg); }
-.aero-drone:before { content:""; position:absolute; left:38px; top:27px; width:76px; height:27px; border-radius:45% 45% 35% 35%; background:linear-gradient(145deg,#344b59,#172d3a); box-shadow:0 13px 24px rgba(23,45,58,.22); }
-.aero-drone:after { content:""; position:absolute; left:70px; top:46px; width:12px; height:17px; background:#405b6b; clip-path:polygon(0 0,100% 0,75% 100%,25% 100%); }
-.aero-drone span,.aero-drone i,.aero-drone b { position:absolute; z-index:2; display:block; width:62px; height:2px; top:27px; background:#536b78; transform-origin:center; }
-.aero-drone span { left:2px; transform:rotate(22deg); }.aero-drone i { right:2px; transform:rotate(-22deg); }
-.aero-drone b { left:43px; top:12px; width:2px; height:36px; background:#536b78; }
-.aero-horizon { position:absolute; bottom:-22%; left:-10%; width:130%; height:48%; border-radius:50% 50% 0 0; background:linear-gradient(160deg,#9db3b6,#819da3); }
-.aero-preview-note { position:absolute; z-index:4; left:18px; bottom:15px; color:#657786; font:600 7px var(--sans); letter-spacing:.12em; }
-.aero-concept .preview-open { z-index:5; }
-.aero-concept.is-compact { min-height:310px; }
-.aero-concept.is-compact .aero-nav { height:43px; }
-.aero-concept.is-compact .aero-sky { top:43px; }
-.aero-concept.is-compact .aero-copy { top:28%; }
-.aero-concept.is-compact .aero-copy h2 { font-size:clamp(27px,4vw,43px); }
-.aero-concept.is-compact .aero-nav-links { display:none; }
+/* AeroGuard — simple editorial drone illustration, not a product screenshot */
+.aero-illustration { position:relative; overflow:hidden; min-height:390px; background:#e8eeec; color:#29485a; isolation:isolate; }
+.aero-illustration-art { position:absolute; inset:0; overflow:hidden; background:radial-gradient(circle at 51% 43%,#f8f8f2 0,#edf1ec 37%,#dce7e5 100%); }
+.aero-orbit-ring { position:absolute; display:block; border:1px solid rgba(65,105,119,.17); border-radius:50%; left:50%; top:47%; transform:translate(-50%,-50%); }
+.aero-orbit-ring.ring-one { width:48%; aspect-ratio:1; }
+.aero-orbit-ring.ring-two { width:69%; aspect-ratio:1; border-style:dashed; border-color:rgba(65,105,119,.2); }
+.aero-signal { position:absolute; display:block; width:7px; height:7px; border-radius:50%; background:#8ba9a8; box-shadow:0 0 0 7px rgba(139,169,168,.13); }
+.aero-signal.signal-one { left:22%; top:29%; }
+.aero-signal.signal-two { right:19%; bottom:24%; }
+.aero-drone-drawing { position:absolute; width:min(83%,700px); height:88%; left:50%; top:47%; transform:translate(-50%,-50%); filter:drop-shadow(0 16px 13px rgba(39,66,77,.08)); }
+.aero-illustration-caption { position:absolute; left:24px; bottom:20px; display:flex; align-items:center; gap:10px; color:#607a81; font:600 8px var(--sans); letter-spacing:.16em; }
+.aero-illustration-caption i { display:block; width:4px; height:4px; border-radius:50%; background:#8ba9a8; }
+.aero-illustration .preview-open { z-index:3; }
+.aero-illustration.is-compact { min-height:310px; }
+.aero-illustration.is-compact .aero-drone-drawing { width:91%; height:90%; }
 @media(max-width:640px) {
- .aero-concept { min-height:340px; }
- .aero-copy { left:6%; top:26%; width:51%; }
- .aero-copy h2 { font-size:32px; }
- .aero-sky { left:47%; }
- .aero-drone { transform:scale(.75) rotate(-9deg); left:16%; }
- .aero-nav-links { display:none; }
- .aero-nav-cta { font-size:6px; padding:8px 10px; }
- .aero-concept.is-compact { min-height:270px; }
- .aero-preview-note { font-size:5px; max-width:75%; }
+ .aero-illustration { min-height:330px; }
+ .aero-drone-drawing { width:100%; height:80%; }
+ .aero-illustration-caption { left:16px; bottom:15px; font-size:6px; }
+ .aero-illustration.is-compact { min-height:270px; }
 }
