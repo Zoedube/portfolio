@@ -481,8 +481,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--olive); outline
 
 
 /* AeroGuard photographic drone preview */
-.aero-photo { position:relative; overflow:hidden; min-height:390px; background:#dce5eb; }
-.aero-photo img { display:block; width:100%; height:100%; min-height:390px; object-fit:cover; object-position:center; }
+.aero-photo { position:relative; overflow:hidden; min-height:390px; background:#f9f8f6; }
+.aero-photo img { display:block; width:100%; height:100%; min-height:390px; object-fit:contain; object-position:center; background:#f9f8f6; }
 .aero-photo-caption { position:absolute; left:24px; bottom:20px; color:#506875; font:600 8px var(--sans); letter-spacing:.16em; text-shadow:0 1px 5px rgba(255,255,255,.7); }
 .aero-photo .preview-open { z-index:3; }
 .aero-photo.is-compact,.aero-photo.is-compact img { min-height:310px; }
