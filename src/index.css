@@ -487,3 +487,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--olive); outline
 .aero-photo .preview-open { z-index:3; }
 .aero-photo.is-compact,.aero-photo.is-compact img { min-height:310px; }
 @media(max-width:640px) { .aero-photo,.aero-photo img { min-height:330px; } .aero-photo.is-compact,.aero-photo.is-compact img { min-height:270px; } .aero-photo-caption { left:16px; bottom:15px; font-size:6px; } }
+
+
+/* About page portrait and expanded profile */
+.about-profile { display:flex; flex-direction:column; gap:18px; }
+.about-portrait { position:relative; width:100%; height:430px; overflow:hidden; background:#dedbd3; }
+.about-portrait img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 35%; }
+.about-profile .about-manifesto { min-height:220px; }
+.about-copy > p:not(.eyebrow) { margin:0 0 19px; color:#77786f; font-size:13px; line-height:1.95; }
+@media(max-width:640px) { .about-portrait { height:430px; } .about-profile .about-manifesto { min-height:210px; } }
