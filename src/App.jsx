@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const aeroGuardScreenshot = "/aeroguard-reference.svg";
+const aeroGuardScreenshot = "/aeroguard-reference.jpg";
 
 const projects = [
   {slug:"aeroguard",number:"04",name:"AeroGuard",category:"Aviation · Safety technology",intro:"A connected security platform using drone response and live visual verification.",contribution:"Frontend development across a product experience spanning web and mobile. The public website is the visual reference for this case study; it is not presented as a screenshot of the mobile app.",role:"Frontend development",stack:["React","TypeScript","Tailwind CSS","React Native"],url:"https://www.aeroguard.co.za/",visual:"image",overview:"AeroGuard integrates with existing alarms to launch a drone to an incident and provide live visual verification before guards arrive. The public website communicates the product and its use cases.",work:["Contributed to frontend development across the AeroGuard product experience.","Worked within a product spanning web and mobile experiences.","Focused on clear, usable interfaces for information-rich workflows."],note:"The mobile application is live but has no public web URL. This case study uses the public AeroGuard website as its visual reference and does not imply that the website is the app."},
