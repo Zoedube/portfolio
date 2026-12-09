@@ -36,7 +36,16 @@ function ProjectCard({project,navigate,index=0}){return <article className="proj
 function Home({navigate}){
  const featured=[projects[0],projects[1],projects[4]];
  return <main className="home-page">
-  <section className="home-hero section-wrap"><div className="hero-meta"><span className="availability"><i/> OPEN TO OPPORTUNITIES</span><span className="hero-location">JOHANNESBURG, SOUTH AFRICA</span></div><div className="hero-index">INDEPENDENT THINKING<br/>THOUGHTFUL ENGINEERING</div><div className="hero-copy"><p className="eyebrow">SOFTWARE DEVELOPER · FRONTEND FOCUS</p><h1>I make the<br/><em>complex</em> feel<br/>simple<span className="hero-period">.</span></h1><div className="hero-bottom"><p className="hero-intro">I’m Zoë — a software developer building digital experiences across web, mobile and the systems that connect them.</p><button className="text-link" onClick={()=>navigate("/work")}>Explore selected work <Arrow/></button></div></div><div className="hero-side-note"><span>01 — 06</span><span>WEB / MOBILE / PRODUCT</span><span>SCROLL LESS. DISCOVER MORE.</span></div><div className="hero-bottom-rule"><span>REACT · TYPESCRIPT · REACT NATIVE</span><span>BASED IN SOUTH AFRICA</span></div></section>
+  <section className="home-hero">
+   <div className="home-hero-top section-wrap"><span className="availability"><i/> OPEN TO OPPORTUNITIES</span><span>JOHANNESBURG, SOUTH AFRICA <b>·</b> 2026</span></div>
+   <div className="home-hero-grid section-wrap">
+    <div className="home-hero-copy"><p className="eyebrow">SOFTWARE DEVELOPER / FRONTEND FOCUS</p><h1>I make the<br/><em>complex</em> feel<br/>simple<span className="hero-period">.</span></h1>
+     <div className="home-hero-description"><p>I’m Zoë — a software developer building digital experiences across web, mobile and the systems that connect them.</p><button className="hero-discover" onClick={()=>navigate("/work")}><span>DISCOVER THE WORK</span><b><Arrow/></b></button></div>
+    </div>
+    <div className="home-hero-visual"><div className="hero-visual-top"><span>SELECTED WORK / 01</span><span>AEROGUARD ↗</span></div><button className="hero-visual-frame" onClick={()=>navigate("/work/aeroguard")} aria-label="Explore the AeroGuard case study"><Visual project={projects[0]}/><span className="hero-visual-overlay"><span>01 / 06</span><strong>AeroGuard</strong><small>AVIATION · SAFETY TECHNOLOGY</small></span><span className="hero-visual-arrow"><Arrow diagonal/></span></button><div className="hero-visual-caption"><span>WEB · MOBILE · PRODUCT</span><span>SCROLL TO EXPLORE ↓</span></div></div>
+   </div>
+   <div className="home-hero-bottom section-wrap"><span>REACT <i/> TYPESCRIPT <i/> REACT NATIVE</span><span>INDEPENDENT THINKING. THOUGHTFUL ENGINEERING.</span></div>
+  </section>
   <section className="home-featured section-wrap"><div className="section-heading"><div><p className="eyebrow">SELECTED PROJECTS</p><h2>Work with<br/><em>purpose.</em></h2></div><button className="text-link" onClick={()=>navigate("/work")}>View all projects <Arrow/></button></div><div className="projects-grid">{featured.map((p,i)=><ProjectCard key={p.slug} project={p} navigate={navigate} index={i}/>)}</div></section>
   <section className="home-end"><div className="section-wrap home-end-inner"><p className="eyebrow">A LITTLE MORE ABOUT HOW I WORK</p><h2>Curiosity first.<br/><em>Craft always.</em></h2><button className="text-link" onClick={()=>navigate("/about")}>Get to know me <Arrow/></button></div></section>
  </main>
