@@ -1,8 +1,23 @@
-# React + Vite
+# Zoë — Software Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An editorial portfolio built with React and Vite. The site includes a selected-work gallery, individual project case studies, an about section, toolkit and contact details.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Notes
+
+- Public project websites are embedded as live visual references where the host permits framing.
+- Private commercial work is represented with clearly labelled conceptual artwork; no internal source code, screenshots or customer information is published.
+- The portfolio is designed to run on Node.js 26.x.
