@@ -391,3 +391,30 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--olive); outline
  .contact-detail { margin-top:65px; padding-left:22px; }
  .contact-email { font-size:43px; }
 }
+
+
+/* Consistent, image-led project previews */
+.screenshot-visual { background:#f7f6f2; display:grid; place-items:center; }
+.screenshot-visual img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
+.screenshot-visual .site-preview-label { z-index:2; }
+.screenshot-visual .preview-open { z-index:3; }
+.concept-visual { overflow:hidden; background:#e8e8de; }
+.concept-art { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:32px; overflow:hidden; }
+.concept-kicker { z-index:1; color:#777b68; font-size:8px; letter-spacing:.18em; }
+.concept-shapes { position:absolute; inset:0; display:grid; place-items:center; }
+.concept-shapes i { position:absolute; display:block; width:62%; aspect-ratio:1; border:1px solid rgba(111,120,91,.28); border-radius:50%; }
+.concept-shapes i:nth-child(2) { width:47%; border-color:rgba(174,143,113,.45); transform:translate(12%,8%); }
+.concept-shapes i:nth-child(3) { width:74%; aspect-ratio:1.45; transform:rotate(-32deg); border-color:rgba(111,120,91,.18); }
+.concept-wordmark { z-index:1; align-self:center; margin:auto; font:400 clamp(76px,11vw,130px)/.8 var(--serif); letter-spacing:-.07em; color:#747b5d; }
+.concept-tags { z-index:1; display:flex; flex-wrap:wrap; gap:7px; }
+.concept-tags span { padding:8px 11px; border:1px solid rgba(111,120,91,.28); border-radius:30px; color:#686d57; background:rgba(246,244,238,.7); font-size:8px; letter-spacing:.12em; }
+.concept-visual .concept-caption { z-index:2; left:32px; right:32px; bottom:17px; color:#777b68; font-size:7px; letter-spacing:.12em; }
+.concept-visual .concept-art { padding-bottom:48px; }
+.concept-esurity { background:#e8e7df; }
+.concept-esurity .concept-wordmark { color:#657a70; }
+.concept-adk-erp { background:#e8e2d8; }
+.concept-adk-erp .concept-wordmark { color:#8b735d; }
+@media (max-width:640px) {
+ .concept-art { padding:22px; padding-bottom:48px; }
+ .concept-visual .concept-caption { left:22px; right:22px; font-size:6px; }
+}
