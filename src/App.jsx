@@ -35,19 +35,36 @@ function Footer({navigate}){return <footer className="site-footer section-wrap">
 function ProjectCard({project,navigate,index=0}){return <article className="project-card reveal"><button className="project-card-visual" onClick={()=>navigate("/work/"+project.slug)} aria-label={"View "+project.name+" case study"}><Visual project={project} compact/><span className="project-number">{project.number}</span><span className="visual-zoom"><Arrow diagonal/></span></button><div className="project-card-copy"><div className="project-eyebrow">{project.category}</div><h3>{project.name}</h3><p className="project-description">{project.intro}</p><p className="project-contribution">{project.contribution}</p><div className="project-tags">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div><button className="project-link" onClick={()=>navigate("/work/"+project.slug)}>Explore project <Arrow diagonal/></button></div></article>}
 
 function Home({navigate}){
- const featured=[projects[0],projects[4],projects[3]];
+ const [activeSlug,setActiveSlug]=useState(projects[0].slug);
+ const [hasInteracted,setHasInteracted]=useState(false);
+ const activeProject=projects.find(project=>project.slug===activeSlug)||projects[0];
+ const orderedProjects=[projects[0],projects[4],projects[3],projects[5],projects[1],projects[2]];
+ const activate=slug=>{setActiveSlug(slug);setHasInteracted(true)};
  return <main className="home-page">
-  <section className="home-hero">
-   <div className="home-hero-top section-wrap"><span className="availability"><i/> OPEN TO OPPORTUNITIES</span><span>JOHANNESBURG, SOUTH AFRICA <b>·</b> 2026</span></div>
-   <div className="home-hero-grid section-wrap">
-    <div className="home-hero-copy"><p className="eyebrow">SOFTWARE DEVELOPER</p><h1>I make the<br/><em>complex</em> feel<br/>simple<span className="hero-period">.</span></h1>
-     <div className="home-hero-description"><p>I’m Zoë — a software developer building digital experiences across web, mobile and the systems that connect them.</p><button className="hero-discover" onClick={()=>navigate("/work")}><span>DISCOVER THE WORK</span><b><Arrow/></b></button></div>
+  <section className="interactive-hero">
+   <div className="interactive-hero-meta section-wrap"><span className="availability"><i/> OPEN TO OPPORTUNITIES</span><span>JOHANNESBURG, SOUTH AFRICA <b>·</b> 2026</span></div>
+   <div className="interactive-hero-layout section-wrap">
+    <div className="interactive-intro">
+     <p className="eyebrow">SOFTWARE DEVELOPER / CREATIVE PROBLEM SOLVER</p>
+     <h1>Hi, I’m Zoë<span className="hero-period">.</span><br/><em>I build</em><br/>digital things.</h1>
+     <p className="interactive-intro-copy">I turn ideas and complex problems into thoughtful software — across web, mobile and the systems that bring them together.</p>
+     <button className="hero-discover" onClick={()=>navigate("/about")}><span>A LITTLE ABOUT ME</span><b><Arrow/></b></button>
     </div>
-    <div className="home-hero-visual"><div className="hero-visual-top"><span>SELECTED WORK / 01</span><span>AEROGUARD ↗</span></div><button className="hero-visual-frame" onClick={()=>navigate("/work/aeroguard")} aria-label="Explore the AeroGuard case study"><Visual project={projects[0]}/><span className="hero-visual-overlay"><span>01 / 06</span><strong>AeroGuard</strong><small>AVIATION · SAFETY TECHNOLOGY</small></span><span className="hero-visual-arrow"><Arrow diagonal/></span></button><div className="hero-visual-caption"><span>WEB · MOBILE · PRODUCT</span><span>SCROLL TO EXPLORE ↓</span></div></div>
+    <div className="hero-project-index">
+     <div className="hero-index-heading"><span>SELECTED WORK / 2023—26</span><span>HOVER TO PREVIEW ↗</span></div>
+     <div className="hero-index-list">
+      {orderedProjects.map(project=><button key={project.slug} className={"hero-index-item"+(activeSlug===project.slug?" is-active":"")} onMouseEnter={()=>activate(project.slug)} onFocus={()=>activate(project.slug)} onClick={()=>navigate("/work/"+project.slug)}><span className="hero-index-number">{project.number}</span><span className="hero-index-name">{project.name}</span><span className="hero-index-category">{project.category}</span><span className="hero-index-arrow"><Arrow diagonal/></span></button>)}
+     </div>
+     <div className={"hero-hover-preview"+(hasInteracted?" has-interacted":"")} aria-live="polite">
+      <div className="hero-hover-preview-top"><span>{activeProject.number} / 06</span><span>{activeProject.category}</span></div>
+      <button className="hero-hover-preview-media" onClick={()=>navigate("/work/"+activeProject.slug)} aria-label={"Open "+activeProject.name+" case study"}><Visual project={activeProject} compact/><span className="hero-preview-title">{activeProject.name}<Arrow diagonal/></span></button>
+      <div className="hero-hover-preview-bottom"><span>{activeProject.stack.slice(0,3).join(" · ")}</span><span>SELECT TO EXPLORE</span></div>
+     </div>
+    </div>
    </div>
-   <div className="home-hero-bottom section-wrap"><span>REACT <i/> TYPESCRIPT <i/> REACT NATIVE</span><span>INDEPENDENT THINKING. THOUGHTFUL ENGINEERING.</span></div>
+   <div className="interactive-hero-footer section-wrap"><span>THOUGHTFUL ENGINEERING. HUMAN-CENTRED EXPERIENCES.</span><span>SCROLL TO EXPLORE ↓</span></div>
   </section>
-  <section className="home-featured section-wrap"><div className="section-heading"><div><p className="eyebrow">SELECTED PROJECTS</p><h2>Work with<br/><em>purpose.</em></h2></div><button className="text-link" onClick={()=>navigate("/work")}>View all projects <Arrow/></button></div><div className="projects-grid">{featured.map((p,i)=><ProjectCard key={p.slug} project={p} navigate={navigate} index={i}/>)}</div></section>
+  <section className="home-featured section-wrap"><div className="section-heading"><div><p className="eyebrow">BEYOND THE FIRST IMPRESSION</p><h2>Work with<br/><em>purpose.</em></h2></div><button className="text-link" onClick={()=>navigate("/work")}>View all projects <Arrow/></button></div><div className="projects-grid">{[projects[0],projects[4],projects[3]].map((project,index)=><ProjectCard key={project.slug} project={project} navigate={navigate} index={index}/>)}</div></section>
   <section className="home-end"><div className="section-wrap home-end-inner"><p className="eyebrow">A LITTLE MORE ABOUT HOW I WORK</p><h2>Curiosity first.<br/><em>Craft always.</em></h2><button className="text-link" onClick={()=>navigate("/about")}>Get to know me <Arrow/></button></div></section>
  </main>
 }
