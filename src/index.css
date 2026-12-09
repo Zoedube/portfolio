@@ -480,24 +480,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--olive); outline
 }
 
 
-/* AeroGuard — simple editorial drone illustration, not a product screenshot */
-.aero-illustration { position:relative; overflow:hidden; min-height:390px; background:#e8eeec; color:#29485a; isolation:isolate; }
-.aero-illustration-art { position:absolute; inset:0; overflow:hidden; background:radial-gradient(circle at 51% 43%,#f8f8f2 0,#edf1ec 37%,#dce7e5 100%); }
-.aero-orbit-ring { position:absolute; display:block; border:1px solid rgba(65,105,119,.17); border-radius:50%; left:50%; top:47%; transform:translate(-50%,-50%); }
-.aero-orbit-ring.ring-one { width:48%; aspect-ratio:1; }
-.aero-orbit-ring.ring-two { width:69%; aspect-ratio:1; border-style:dashed; border-color:rgba(65,105,119,.2); }
-.aero-signal { position:absolute; display:block; width:7px; height:7px; border-radius:50%; background:#8ba9a8; box-shadow:0 0 0 7px rgba(139,169,168,.13); }
-.aero-signal.signal-one { left:22%; top:29%; }
-.aero-signal.signal-two { right:19%; bottom:24%; }
-.aero-drone-drawing { position:absolute; width:min(83%,700px); height:88%; left:50%; top:47%; transform:translate(-50%,-50%); filter:drop-shadow(0 16px 13px rgba(39,66,77,.08)); }
-.aero-illustration-caption { position:absolute; left:24px; bottom:20px; display:flex; align-items:center; gap:10px; color:#607a81; font:600 8px var(--sans); letter-spacing:.16em; }
-.aero-illustration-caption i { display:block; width:4px; height:4px; border-radius:50%; background:#8ba9a8; }
-.aero-illustration .preview-open { z-index:3; }
-.aero-illustration.is-compact { min-height:310px; }
-.aero-illustration.is-compact .aero-drone-drawing { width:91%; height:90%; }
-@media(max-width:640px) {
- .aero-illustration { min-height:330px; }
- .aero-drone-drawing { width:100%; height:80%; }
- .aero-illustration-caption { left:16px; bottom:15px; font-size:6px; }
- .aero-illustration.is-compact { min-height:270px; }
-}
+/* AeroGuard photographic drone preview */
+.aero-photo { position:relative; overflow:hidden; min-height:390px; background:#dce5eb; }
+.aero-photo img { display:block; width:100%; height:100%; min-height:390px; object-fit:cover; object-position:center; }
+.aero-photo-caption { position:absolute; left:24px; bottom:20px; color:#506875; font:600 8px var(--sans); letter-spacing:.16em; text-shadow:0 1px 5px rgba(255,255,255,.7); }
+.aero-photo .preview-open { z-index:3; }
+.aero-photo.is-compact,.aero-photo.is-compact img { min-height:310px; }
+@media(max-width:640px) { .aero-photo,.aero-photo img { min-height:330px; } .aero-photo.is-compact,.aero-photo.is-compact img { min-height:270px; } .aero-photo-caption { left:16px; bottom:15px; font-size:6px; } }
